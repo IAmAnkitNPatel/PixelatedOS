@@ -226,13 +226,14 @@ export default function HomeExplorer() {
 
     const findRoomInData = (node, key) =>{
       if (node.id === key.id){
+        console.log("cut node found", node);
         return node;
       }
 
       if(node.children && node.children.length > 0){
         // node = node.children;
         for (const child of node.children) {
-          const found = findRoom(child, key);
+          const found = findRoomInData(child, key);
           if(found) {
             return found;
           }
