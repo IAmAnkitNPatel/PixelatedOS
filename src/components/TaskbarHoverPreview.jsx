@@ -7,6 +7,11 @@ export default function TaskbarHoverPreview({appInstance}){
       id={appInstance.id}
       appInstance={appInstance}
       isPreview={true}
+
+      appId={appInstance.appId}
+      appName={appInstance.appName}
+      // app={appInstance}
+      // isPreview={true}
     />
   )
 }
