@@ -4,6 +4,7 @@ import HomeAppShell from './components/HomeAppShell';
 import { useState } from 'react';
 import TaskbarApps from './components/TaskbarApps';
 import { Apps } from './config/apps';
+// import HomeAppShell from './components/HomeAppShell';
 
 export default function App() {
   
@@ -53,6 +54,21 @@ export default function App() {
     return acc;
   }, {});
 
+  const handleHomeAppShell = (app, isPreview = false)=>{
+    return(
+       <HomeAppShell
+        key={app.id}
+      app={app}
+      appId={app.appId}
+      appName={app.appName}
+      initialPosition={app.initialPosition}
+      isPreview={isPreview}
+      closeApp={() => handleCloseHomeExplorer(app.id)}
+      minimizeApp={() => handleHomeAppShellMinimize(app.id)}
+      />
+    )
+  };
+
 
   return (
     <>
@@ -74,15 +90,16 @@ export default function App() {
           )} */}
 
           {openApps.map((app) => (
-            <HomeAppShell
-              key={app.id}
-              appName={app.appName}
-              closeApp={() => handleCloseHomeExplorer(app.id)}
-              initialPosition={app.initialPosition}
-              minimizeApp={() => handleHomeAppShellMinimize(app.id)}
-              app={app}
-              appId={app.appId}
-            />
+            handleHomeAppShell()
+            // <HomeAppShell
+            //   key={app.id}
+            //   appName={app.appName}
+            //   closeApp={() => handleCloseHomeExplorer(app.id)}
+            //   initialPosition={app.initialPosition}
+            //   minimizeApp={() => handleHomeAppShellMinimize(app.id)}
+            //   app={app}
+            //   appId={app.appId}
+            // />
           ))}
           
         </div>
