@@ -54,7 +54,7 @@ export default function App() {
     return acc;
   }, {});
 
-  const handleHomeAppShell = (app, isPreview = false)=>{
+  const handleHomeAppShell1 = (app, isPreview = false)=>{
     return(
        <HomeAppShell
         key={app.id}
@@ -65,6 +65,35 @@ export default function App() {
       isPreview={isPreview}
       closeApp={() => handleCloseHomeExplorer(app.id)}
       minimizeApp={() => handleHomeAppShellMinimize(app.id)}
+      />
+    )
+  };
+
+  const handleHomeAppShell = (app=null)=>{
+    console.log("handleHomeAppShell app:", app)
+    
+    return(
+      <HomeAppShell
+              key={app.id}
+              appName={app.appName}
+              closeApp={() => handleCloseHomeExplorer(app.id)}
+              initialPosition={app.initialPosition}
+              minimizeApp={() => handleHomeAppShellMinimize(app.id)}
+              app={app}
+              appId={app.appId}
+            />
+    )
+
+    return(
+      <HomeAppShell
+        id={appInstance.id}
+        appInstance={appInstance}
+        isPreview={true}
+
+        appId={appInstance.appId}
+        appName={appInstance.appName}
+        // app={appInstance}
+        // isPreview={true}
       />
     )
   };
@@ -90,7 +119,7 @@ export default function App() {
           )} */}
 
           {openApps.map((app) => (
-            handleHomeAppShell()
+            handleHomeAppShell(app)
             // <HomeAppShell
             //   key={app.id}
             //   appName={app.appName}
@@ -114,6 +143,7 @@ export default function App() {
               appId={appId}
               appInstances={instances}
               handleHomeAppShellMinimize={handleHomeAppShellMinimize}
+              // handleHomeAppShell = {handleHomeAppShell}
             />
           ))}
 

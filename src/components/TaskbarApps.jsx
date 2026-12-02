@@ -2,7 +2,7 @@ import { Apps } from "../config/apps";
 import TaskbarHoverPreview from "./TaskbarHoverPreview";
 import { useState } from "react";
 
-export default function TaskbarApps({appId, appInstances, handleHomeAppShellMinimize}) {
+export default function TaskbarApps({appId, appInstances, handleHomeAppShellMinimize, props}) {
   // console.log("opened App", app);
   // console.log("", app.icon)
   // console.log(Apps);
@@ -40,6 +40,7 @@ export default function TaskbarApps({appId, appInstances, handleHomeAppShellMini
                 <TaskbarHoverPreview
                   appId={instance.id}
                   appInstance={instance}
+                  // handleHomeAppShell = {props.handleHomeAppShell}
                 />
               </div>
           </div>
