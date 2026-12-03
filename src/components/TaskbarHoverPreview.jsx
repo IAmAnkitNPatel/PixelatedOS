@@ -3,7 +3,7 @@ import HomeAppShell from "./HomeAppShell";
 export default function TaskbarHoverPreview({appInstance, props}){
   console.log("preview of", appInstance);
 
-  // props.handleHomeAppShell(appInstance)
+  // props.handleHomeAppShell(appInstance);
 
   // return(
   //   <HomeAppShell
