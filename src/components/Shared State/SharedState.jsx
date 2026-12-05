@@ -1,16 +1,17 @@
 import { useState } from "react"
 export default function SharedState({input=false}){
-  const [displayText, setDisplayText] = useState(null);
+  // const [displayText, setDisplayText] = useState("");
 
   const handleInput = ()=>{
 
   
   // if(input){
-    <input type="text" value={text} onChange={(e)=> 
+    return( <input type="text" value={displayText} onChange={(e)=> 
     {
       setDisplayText(e.target.value);
     }
     }/>
+    )
     
   // }
   }
