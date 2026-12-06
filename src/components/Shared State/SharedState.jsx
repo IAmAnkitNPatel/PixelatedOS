@@ -1,14 +1,14 @@
 import { useState } from "react"
-export default function SharedState({input=false}){
+export default function SharedState(props){
   // const [displayText, setDisplayText] = useState("");
 
   const handleInput = ()=>{
 
   
   // if(input){
-    return( <input type="text" value={displayText} onChange={(e)=> 
+    return( <input type="text" value={props.displayText} onChange={(e)=> 
     {
-      setDisplayText(e.target.value);
+      props.setDisplayText(e.target.value);
     }
     }/>
     )
@@ -18,10 +18,10 @@ export default function SharedState({input=false}){
   return(
     <>
     <div>
-      {input ? handleInput() : null}
+      {props.input ? handleInput() : null}
 
     </div>
-    <div>{displayText}</div>
+    <div>{props.displayText}</div>
   
   </>
   )
