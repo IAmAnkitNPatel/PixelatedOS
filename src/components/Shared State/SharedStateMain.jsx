@@ -9,26 +9,37 @@ export default function SharedStateMain() {
     box1: "",
     box2: ""
   })
+
+  const handleSetDisplayText = (box, text)=>{
+    setTextData(prev=>({...prev, [box]: text}));
+  }
   
   return (
     // <div>hello</div>
     <>
     <div>
-      { 
-      // textData.
+      { Object.values(textData).map(([box])=>(
+      // textData.map((box)=>{
         <SharedState
         input = {true}
-        displayText = {displayText}
-        setDisplayText = {setDisplayText}
-      />
+        displayText = {box}
+        setDisplayText = {handleSetDisplayText}
+        />
+      // }
+    ))
+      //   <SharedState
+      //   input = {true}
+      //   displayText = {displayText}
+      //   setDisplayText = {setDisplayText}
+      // />
       }
     </div>
 
     <div>
-      {<SharedState
+      {/* {<SharedState
         input = {false}
         displayText = {displayText}
-      />}
+      />} */}
     </div>
     </>
   )

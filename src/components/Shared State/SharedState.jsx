@@ -8,7 +8,8 @@ export default function SharedState(props){
   // if(input){
     return( <input type="text" value={props.displayText} onChange={(e)=> 
     {
-      props.setDisplayText(e.target.value);
+      // props.setDisplayText(e.target.value);
+      props.setDisplayText(props.displayText, e.target.value);
     }
     }/>
     )
@@ -18,10 +19,13 @@ export default function SharedState(props){
   return(
     <>
     <div>
+      <span>
       {props.input ? handleInput() : null}
-
+      </span>
+    <span>
+    {props.displayText}
+    </span>
     </div>
-    <div>{props.displayText}</div>
   
   </>
   )
