@@ -9,7 +9,7 @@ export default function SharedState(props){
     return( <input type="text" value={props.displayText} onChange={(e)=> 
     {
       // props.setDisplayText(e.target.value);
-      props.setDisplayText(props.displayText, e.target.value);
+      props.setDisplayText(props.id, e.target.value);
     }
     }/>
     )

@@ -18,15 +18,26 @@ export default function SharedStateMain() {
     // <div>hello</div>
     <>
     <div>
-      { Object.values(textData).map(([box])=>(
-      // textData.map((box)=>{
-        <SharedState
+      {
+      <SharedState
+        // key = {box}
+        id = {"box1"}
         input = {true}
-        displayText = {box}
+        displayText = {textData.box1}
         setDisplayText = {handleSetDisplayText}
         />
-      // }
-    ))
+    //   { Object.keys(textData).map((box)=>(
+      
+      
+    //     <SharedState
+    //     key = {box}
+    //     id = {box}
+    //     input = {true}
+    //     displayText = {textData[box]}
+    //     setDisplayText = {handleSetDisplayText}
+    //     />
+      
+    // )) }
       //   <SharedState
       //   input = {true}
       //   displayText = {displayText}
