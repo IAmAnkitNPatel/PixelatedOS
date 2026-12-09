@@ -19,13 +19,26 @@ export default function SharedStateMain() {
     <>
     <div>
       {
-      <SharedState
-        // key = {box}
-        id = {"box1"}
-        input = {true}
-        displayText = {textData.box1}
-        setDisplayText = {handleSetDisplayText}
+      // <SharedState
+      //   // key = {box}
+      //   id = {"box1"}
+      //   input = {true}
+      //   displayText = {textData.box1}
+      //   setDisplayText = {handleSetDisplayText}
+      // />
+
+      Object.keys(textData).map((box)=>(
+        <span>
+        <SharedState
+          // key = {box}
+          id = {box}
+          input = {true}
+          displayText = {textData[box]}
+          setDisplayText = {handleSetDisplayText}
         />
+        </span>
+      ))
+      
     //   { Object.keys(textData).map((box)=>(
       
       
@@ -47,6 +60,14 @@ export default function SharedStateMain() {
     </div>
 
     <div>
+      {
+        Object.keys(textData).map((box)=>(
+          <SharedState
+            input = {false}
+            displayText = {textData[box]}
+          />
+        ))
+      }
       {/* {<SharedState
         input = {false}
         displayText = {displayText}
