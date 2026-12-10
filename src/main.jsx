@@ -7,8 +7,8 @@ import SharedStateMain from './components/Shared State/SharedStateMain.jsx'
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
-    {/* <App /> */}
+    <App />
     {/* { <HomeExplorer /> } */}
-    {<SharedStateMain />}
+    {/* {<SharedStateMain />} */}
   </StrictMode>,
 )
