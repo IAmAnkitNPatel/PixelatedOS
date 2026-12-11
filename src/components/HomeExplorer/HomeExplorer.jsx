@@ -5,7 +5,7 @@ import { homeExplorerData } from "../../../Home_Explorer/home_explorer_data";
 
 export default function HomeExplorer() {
 
-  const [currentRoom, setCurrentRoom] = useState(homeExplorerData);
+  const [currentRoom, setCurrentRoom] = useState(homeExplorerData);//
 
   const handleCurrentRoom = (room)=>{
     setCurrentRoom(room);
@@ -20,7 +20,7 @@ export default function HomeExplorer() {
     handleShowNavigationHistory("dbClickEnterRoom" ,room);
   }
 
-  const [navigationHistory, setNavigationHistory] = useState([homeExplorerData]);
+  const [navigationHistory, setNavigationHistory] = useState([homeExplorerData]);//
   // console.log("navigationHistory", navigationHistory);
   const handleNavigationHistory = (room) =>{
     // setNavigationHistory(prevNavigationHistory => [...prevNavigationHistory, currentRoom])
@@ -73,7 +73,7 @@ export default function HomeExplorer() {
     }
   }
 
-  const [selectedObject, setSelectedObject] = useState();
+  const [selectedObject, setSelectedObject] = useState();//
 
   const handleSelectObject = (event, child) =>{
     // const selectedObject = event.target;
@@ -201,7 +201,7 @@ export default function HomeExplorer() {
     setSelectedObject(null);
   };
 
-  const [copiedObject, setCopiedObject] = useState(null);
+  const [copiedObject, setCopiedObject] = useState(null);//
   const handleCopyButton = () =>{
     if(!selectedObject){
       alert("No Object Selected!!!");
@@ -214,7 +214,7 @@ export default function HomeExplorer() {
     setSelectedObject(null);
   };
 
-  const [cutObject, setCutObject] = useState(null);
+  const [cutObject, setCutObject] = useState(null);//
   const handleCutButton = () =>{
     if(!selectedObject){
       alert("No Object Selected!!!");
@@ -337,7 +337,7 @@ export default function HomeExplorer() {
     setSelectedObject(null);
   };
 
-  const [showNavigationHistory ,setShowNavigationHistory] = useState([homeExplorerData]);
+  const [showNavigationHistory ,setShowNavigationHistory] = useState([homeExplorerData]);//
 
   const handleShowNavigationHistory1 = (room) => {
     if(room){
