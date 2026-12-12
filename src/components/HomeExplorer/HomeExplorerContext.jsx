@@ -25,7 +25,34 @@ export default function HomeExplorerContext(){
   }
 
   const handleHomeExplorerData =(id, object)=>{
-    hom
+    const objectInData = homeExplorerInstancesData[id];
+    setHomeExplorerInstancesData(
+      (prev)=>({
+        ...prev,
+        [id]: {
+          ...prev[id],
+          ...(object.key === "currentRoom" && {
+            currentRoom: object.value
+          }),
+          ...(object.key === "navigationHistory" && {
+            navigationHistory: object.value
+          }),
+          ...(object.key === "selectedObject" && {
+            selectedObject: object.value
+          }),
+
+          // id: crypto.randomUUID,
+      // currentRoom: homeExplorerData,
+      // navigationHistory: [homeExplorerData],
+      // selectedObject: "",
+      copiedObject: null,
+      cutObject: null,
+      showNavigationHistory: [homeExplorerData],
+      // HomeExplorerSidebar.jsx
+      expandList: []
+        }
+      })
+    );
     if(object.key==="currentRoom"){
       setHomeExplorerInstancesData
     }
