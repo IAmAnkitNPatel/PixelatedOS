@@ -6,7 +6,7 @@ export default function HomeExplorerContext(){
 
   const createHomeExploreInstanceData = ()=>{
     const newInstance = {
-      id: crypto.randomUUID,
+      id: crypto.randomUUID(),
       currentRoom: homeExplorerData,
       navigationHistory: [homeExplorerData],
       selectedObject: "",
@@ -19,13 +19,13 @@ export default function HomeExplorerContext(){
     setHomeExplorerInstancesData(
       (prev)=>({
         ...prev,
-        id: newInstance
+        [newInstance.id]: newInstance
       })
     );
   }
 
   const handleHomeExplorerData =(id, object)=>{
-    const objectInData = homeExplorerInstancesData[id];
+    
     setHomeExplorerInstancesData(
       (prev)=>({
         ...prev,
@@ -40,22 +40,23 @@ export default function HomeExplorerContext(){
           ...(object.key === "selectedObject" && {
             selectedObject: object.value
           }),
-
-          // id: crypto.randomUUID,
-      // currentRoom: homeExplorerData,
-      // navigationHistory: [homeExplorerData],
-      // selectedObject: "",
-      copiedObject: null,
-      cutObject: null,
-      showNavigationHistory: [homeExplorerData],
-      // HomeExplorerSidebar.jsx
-      expandList: []
+          ...(object.key === "copiedObject" && {
+            copiedObject: object.value
+          }),
+          ...(object.key === "cutObject" && {
+            cutObject: object.value
+          }),
+          ...(object.key === "showNavigationHistory" && {
+            showNavigationHistory: object.value
+          }),
+          // HomeExplorerSidebar.jsx
+          ...(object.key === "expandList" && {
+            expandList: object.value
+          })
         }
       })
     );
-    if(object.key==="currentRoom"){
-      setHomeExplorerInstancesData
-    }
+    
   };
   return(
 
