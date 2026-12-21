@@ -2,8 +2,18 @@ import HomeExplorerHeader from "./components/HomeExplorerHeader";
 import HomeExplorerBody from "./components/HomeExplorerBody";
 import { cloneElement, useState } from "react";
 import { homeExplorerData } from "../../../Home_Explorer/home_explorer_data";
+import HomeExplorerContext from "./HomeExplorerContext";
 
 export default function HomeExplorer() {
+
+  const [homeExplorerInstanceID, setHomeExplorerInstanceID] = useState();
+
+  if(!homeExplorerInstanceID){
+    <HomeExplorerContext
+      createHomeExploreInstanceData = {true}
+      handleSetHomeExplorerInstanceID = {(id) => setHomeExplorerInstanceID(id)}
+    />
+  }
 
   const [currentRoom, setCurrentRoom] = useState(homeExplorerData);//
 
