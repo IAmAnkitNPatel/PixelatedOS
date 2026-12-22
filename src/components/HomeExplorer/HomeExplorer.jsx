@@ -6,14 +6,10 @@ import HomeExplorerContext from "./HomeExplorerContext";
 
 export default function HomeExplorer() {
 
-  const [homeExplorerInstanceID, setHomeExplorerInstanceID] = useState();
+  const [homeExplorerInstanceID, setHomeExplorerInstanceID] = useState(null);
 
-  if(!homeExplorerInstanceID){
-    <HomeExplorerContext
-      createHomeExploreInstanceData = {true}
-      handleSetHomeExplorerInstanceID = {(id) => setHomeExplorerInstanceID(id)}
-    />
-  }
+    console.log("HomeExplorer homeExplorerInstanceID id: ", homeExplorerInstanceID);
+  
 
   const [currentRoom, setCurrentRoom] = useState(homeExplorerData);//
 
@@ -404,7 +400,15 @@ export default function HomeExplorer() {
   };
   return(
     
+    
     <div className="home-explorer">
+
+      {!homeExplorerInstanceID && (
+        <HomeExplorerContext
+          createHomeExploreInstanceData = {true}
+          handleSetHomeExplorerInstanceID = {(id) => setHomeExplorerInstanceID(id)}
+        />
+      )}
       <HomeExplorerHeader
         currentRoom = {currentRoom}
         handlecurrentRoom = {handleCurrentRoom}

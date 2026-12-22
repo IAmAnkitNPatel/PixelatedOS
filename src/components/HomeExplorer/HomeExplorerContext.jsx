@@ -2,6 +2,9 @@ import { useEffect, useState } from "react"
 import { homeExplorerData } from "../../../Home_Explorer/home_explorer_data";
 
 export default function HomeExplorerContext(props){
+
+  console.log("HomeExplorerContext")
+
   const [homeExplorerInstancesData, setHomeExplorerInstancesData] = useState({});
 
   const createHomeExploreInstanceData = ()=>{
@@ -23,18 +26,18 @@ export default function HomeExplorerContext(props){
       })
     );
 
-    
+    console.log("HomeExplorerContext id: ", newInstance.id);
 
-    return
+    return newInstance.id;
   }
 
   useEffect(()=>{
       if(props.createHomeExploreInstanceData){
-        createHomeExploreInstanceData();
-        props.handleSetHomeExplorerInstanceID(newInstance.id);
+        const newId = createHomeExploreInstanceData();
+        props.handleSetHomeExplorerInstanceID(newId);
       }
     }, [props.createHomeExploreInstanceData]
-    );
+  );
 
   
 
@@ -72,7 +75,5 @@ export default function HomeExplorerContext(props){
     );
     
   };
-  return(
-    (props.createHomeExploreInstanceData && createHomeExploreInstanceData())
-  )
+  return
 }
