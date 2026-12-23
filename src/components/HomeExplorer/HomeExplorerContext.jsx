@@ -39,6 +39,18 @@ export default function HomeExplorerContext(props){
     }, [props.createHomeExploreInstanceData]
   );
 
+  const accessHomeExplorerInstanceData = () => {
+    const instanceData = homeExplorerInstancesData[props.id];
+    const objectData = instanceData[props.object];
+    return objectData;
+  };
+
+  useEffect(()=>{
+    if(props.accessHomeExplorerInstanceData){
+      props.handleAccessHomeExplorerInstanceData(accessHomeExplorerInstanceData())
+    }
+  }, [props.accessHomeExplorerInstanceData]);
+  
   
 
   const handleHomeExplorerData =(id, object)=>{
