@@ -53,8 +53,9 @@ export default function HomeExplorerContext(props){
   
   
 
-  const handleHomeExplorerData =(id, object)=>{
-    
+  const handleSetHomeExplorerInstanceData =()=>{
+    const id = props.id;
+    const object = props.object;
     setHomeExplorerInstancesData(
       (prev)=>({
         ...prev,
@@ -87,5 +88,15 @@ export default function HomeExplorerContext(props){
     );
     
   };
+
+  useEffect(()=>{
+    if(props.setHomeExplorerInstanceData){
+      handleSetHomeExplorerInstanceData();
+    }
+  },[props.setHomeExplorerInstanceData]);
+
+  useEffect(()=>{
+    console.log("homeExplorerInstancesData:", homeExplorerInstancesData);
+  },[homeExplorerInstancesData]);
   return
 }

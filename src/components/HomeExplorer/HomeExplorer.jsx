@@ -12,7 +12,15 @@ export default function HomeExplorer() {
   
 
   const [currentRoom, setCurrentRoom] = useState(homeExplorerData);//
-  useEffect(()=>{},[currentRoom]);
+  useEffect(()=>{
+    if(homeExplorerInstanceID){
+      <HomeExplorerContext
+        setHomeExplorerInstanceData = {true}
+        id = {homeExplorerInstanceID}
+        object = {currentRoom}
+      />
+    }
+  },[currentRoom]);
 
   const handleCurrentRoom = (room)=>{
     setCurrentRoom(room);
